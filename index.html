@@ -2,29 +2,388 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FreeMacOn — 合上 Mac，让 AI 继续工作。</title>
+<title>FreeMacOn — 定时保持 Mac 唤醒，适用于 AI 和终端任务</title>
 <meta name="description" content="面向 AI 工作流的开源 macOS 菜单栏保活工具。定时合盖保活、电量保护、异常恢复。AI 酋长 Andy 出品。">
-<meta name="theme-color" content="#f5f6f7"><meta property="og:title" content="FreeMacOn — Close your Mac. Keep AI working."><meta property="og:description" content="开源 Mac 保活工具，面向长时间 AI 任务。"><meta property="og:type" content="website">
+<meta name="theme-color" content="#f5f6f7"><meta property="og:title" content="FreeMacOn · Mac 定时保活工具开发预览版"><meta property="og:description" content="开源 Mac 保活工具，面向长时间 AI 任务。"><meta property="og:type" content="website">
 <link rel="canonical" href="https://aipmandy.github.io/FreeMacOn/"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:light;--ink:#17191d;--sub:#62666f;--line:#e2e5e9;--bg:#f5f6f7;--white:#fff;--green:#167c51;--accent:#b7f6d1;--r:26px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2888ef;outline-offset:4px}.wrap{max-width:1160px;margin:auto;padding:0 30px}.nav{position:sticky;top:0;z-index:5;background:rgba(245,246,247,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:750;letter-spacing:-.5px}.brand img{width:32px;height:32px}.links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:550}.links a:not(.btn){color:#4b5059}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:#181b20;color:#fff;padding:12px 22px;border-radius:100px;border:1px solid #181b20;font-weight:650;font-size:14px;line-height:1.35}.btn:hover{text-decoration:none;background:#373d46}.btn.secondary{color:var(--ink);background:transparent;border-color:#cdd1d7}.btn.secondary:hover{background:#fff}.hero{text-align:center;padding:88px 0 64px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:inline-flex;align-items:center;gap:8px}.dot{height:8px;width:8px;border-radius:100%;background:#36b77d;display:inline-block;box-shadow:0 0 0 5px #36b77d17}.hero h1{font-size:clamp(43px,7.8vw,94px);letter-spacing:-.07em;line-height:1.04;margin:24px 0 22px;font-weight:820}.hero h1 span{color:#81858f}.hero p{max-width:660px;margin:0 auto 27px;color:var(--sub);font-size:clamp(16px,2vw,20px)}.buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.fine{font-size:12px;color:var(--sub);margin-top:15px}.stage{position:relative;overflow:hidden;min-height:410px;border-radius:36px;background:radial-gradient(ellipse at 50% 18%,#353d48,#15181f 64%,#101217);color:#fff;padding:54px 30px 36px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:26px}.stage-copy{padding:0 20px 0 34px}.stage-copy h2{font-size:clamp(30px,4vw,52px);line-height:1.13;letter-spacing:-.045em;margin:16px 0}.stage-copy p{color:#b6bdc9;max-width:400px;font-size:15px}.stage .eyebrow{color:#b7f6d1}.mac{position:relative;max-width:530px;width:100%;margin:auto}.screen{background:linear-gradient(135deg,#364454,#202731 60%,#263d36);border:8px solid #090b0e;border-radius:19px 19px 9px 9px;box-shadow:0 24px 80px #0007;min-height:280px;position:relative;padding:0 14px 18px}.menubar{height:27px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#f6f7f9}.menubar b{color:#b7f6d1}.mock{width:min(100%,280px);margin-left:auto;background:#fafafa;box-shadow:0 8px 32px #0006;border:1px solid #c6c9cd;border-radius:13px;padding:14px;color:#17191d;font-size:12px}.mock strong{font-size:14px}.mock .state{color:#167c51;font-weight:700;display:flex;align-items:center;gap:7px;margin:4px 0 10px}.mock .item{display:flex;justify-content:space-between;padding:5px 0;color:#444b55}.mock .item.active{border-radius:6px;background:#e4f4eb;margin:0 -6px;padding:5px 6px;color:#156c49}.mock hr{border:0;border-top:1px solid #ddd;margin:8px 0}.base{height:13px;width:110%;margin-left:-5%;background:linear-gradient(#aeb6c0,#6b7482 45%,#333942);border-radius:2px 2px 55% 55%;position:relative}.base:after{content:"";position:absolute;top:0;left:42%;width:16%;height:4px;background:#58606a;border-radius:0 0 8px 8px}.demo-label{color:#a9b0bb;font-size:11px;text-align:center;margin:14px 0 0}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:22px 0 0}.strip>div{background:#fff;padding:24px 27px}.strip b{display:block;font-size:24px;letter-spacing:-.04em}.strip span{font-size:13px;color:var(--sub)}section{padding:85px 0 0}.section-head{margin-bottom:28px}.section-head h2{font-size:clamp(31px,5vw,52px);line-height:1.13;letter-spacing:-.055em;margin:8px 0 12px}.section-head p{color:var(--sub);max-width:710px;margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;min-height:220px}.symbol{display:grid;place-items:center;width:45px;height:45px;background:#eef1f3;border-radius:13px;font-size:25px;font-weight:600}.feature h3{margin:20px 0 8px;font-size:21px;letter-spacing:-.035em}.feature p{margin:0;color:var(--sub);font-size:14px}.callout{border:1px solid #d6dce0;border-radius:var(--r);background:#fff;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px}.callout h3{font-size:23px;margin:0 0 12px}.callout p,.callout li{font-size:14px;color:var(--sub)}.callout ul{margin:12px 0;padding-left:21px}.status{color:var(--green);font-size:12px;font-weight:750}.code{position:relative;background:#15191f;border-radius:16px;color:#dce5eb;padding:23px 18px;overflow:auto}.code pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace}.copy{border:1px solid #747b84;background:#232a33;color:#fff;border-radius:7px;padding:6px 12px;font-size:12px;margin-top:12px}.copy:hover{background:#38404b}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.step{border-top:1px solid #ced2d8;padding:20px 5px}.step span{font-size:12px;color:var(--green);font-weight:700;letter-spacing:.08em}.step h3{font-size:18px;margin:6px 0}.step p{color:var(--sub);font-size:14px;margin:0}.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{cursor:pointer;font-size:17px;font-weight:650}.faq details p{color:var(--sub);font-size:15px;max-width:850px}.contact{background:#fff;border:1px solid var(--line);border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.contact h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.055em;line-height:1.2;margin:12px 0}.contact p{color:var(--sub);max-width:460px}.wechat{border-radius:20px;background:#f4f6f5;padding:24px}.wechat b{display:block;font-size:30px;letter-spacing:-.035em;margin:8px 0}.wechat .btn{width:100%;margin:8px 0}.contact-links{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}.contact-links a{text-decoration:underline;text-underline-offset:4px}.contact small{color:var(--sub)}footer{margin-top:64px;padding:24px 0 36px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2888ef;outline-offset:4px}.wrap{max-width:1160px;margin:auto;padding:0 30px}.nav{position:sticky;top:0;z-index:5;background:rgba(245,246,247,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:750;letter-spacing:-.5px}.brand img{width:32px;height:32px}.links{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:550}.links a:not(.btn){color:#4b5059}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:#181b20;color:#fff;padding:12px 22px;border-radius:100px;border:1px solid #181b20;font-weight:650;font-size:14px;line-height:1.35}.btn:hover{text-decoration:none;background:#373d46}.btn.secondary{color:var(--ink);background:transparent;border-color:#cdd1d7}.btn.secondary:hover{background:#fff}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:inline-flex;align-items:center;gap:8px}.dot{height:8px;width:8px;border-radius:100%;background:#36b77d;display:inline-block;box-shadow:0 0 0 5px #36b77d17}.hero h1{font-size:clamp(43px,7.8vw,94px);letter-spacing:-.07em;line-height:1.04;margin:24px 0 22px;font-weight:820}.hero h1 span{color:#81858f}.hero p{max-width:660px;margin:0 auto 27px;color:var(--sub);font-size:clamp(16px,2vw,20px)}.buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.fine{font-size:12px;color:var(--sub);margin-top:15px}.stage{position:relative;overflow:hidden;min-height:410px;border-radius:36px;background:radial-gradient(ellipse at 50% 18%,#353d48,#15181f 64%,#101217);color:#fff;padding:54px 30px 36px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:26px}.stage-copy{padding:0 20px 0 34px}.stage-copy h2{font-size:clamp(30px,4vw,52px);line-height:1.13;letter-spacing:-.045em;margin:16px 0}.stage-copy p{color:#b6bdc9;max-width:400px;font-size:15px}.stage .eyebrow{color:#b7f6d1}.mac{position:relative;max-width:530px;width:100%;margin:auto}.screen{background:linear-gradient(135deg,#364454,#202731 60%,#263d36);border:8px solid #090b0e;border-radius:19px 19px 9px 9px;box-shadow:0 24px 80px #0007;min-height:280px;position:relative;padding:0 14px 18px}.menubar{height:27px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#f6f7f9}.menubar b{color:#b7f6d1}.mock{width:min(100%,280px);margin-left:auto;background:#fafafa;box-shadow:0 8px 32px #0006;border:1px solid #c6c9cd;border-radius:13px;padding:14px;color:#17191d;font-size:12px}.mock strong{font-size:14px}.mock .state{color:#167c51;font-weight:700;display:flex;align-items:center;gap:7px;margin:4px 0 10px}.mock .item{display:flex;justify-content:space-between;padding:5px 0;color:#444b55}.mock .item.active{border-radius:6px;background:#e4f4eb;margin:0 -6px;padding:5px 6px;color:#156c49}.mock hr{border:0;border-top:1px solid #ddd;margin:8px 0}.base{height:13px;width:110%;margin-left:-5%;background:linear-gradient(#aeb6c0,#6b7482 45%,#333942);border-radius:2px 2px 55% 55%;position:relative}.base:after{content:"";position:absolute;top:0;left:42%;width:16%;height:4px;background:#58606a;border-radius:0 0 8px 8px}.demo-label{color:#a9b0bb;font-size:11px;text-align:center;margin:14px 0 0}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:22px 0 0}.strip>div{background:#fff;padding:24px 27px}.strip b{display:block;font-size:24px;letter-spacing:-.04em}.strip span{font-size:13px;color:var(--sub)}section{padding:85px 0 0}.section-head{margin-bottom:28px}.section-head h2{font-size:clamp(31px,5vw,52px);line-height:1.13;letter-spacing:-.055em;margin:8px 0 12px}.section-head p{color:var(--sub);max-width:710px;margin:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;min-height:220px}.symbol{display:grid;place-items:center;width:45px;height:45px;background:#eef1f3;border-radius:13px;font-size:25px;font-weight:600}.feature h3{margin:20px 0 8px;font-size:21px;letter-spacing:-.035em}.feature p{margin:0;color:var(--sub);font-size:14px}.callout{border:1px solid #d6dce0;border-radius:var(--r);background:#fff;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px}.callout h3{font-size:23px;margin:0 0 12px}.callout p,.callout li{font-size:14px;color:var(--sub)}.callout ul{margin:12px 0;padding-left:21px}.status{color:var(--green);font-size:12px;font-weight:750}.code{position:relative;background:#15191f;border-radius:16px;color:#dce5eb;padding:23px 18px;overflow:auto}.code pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace}.copy{border:1px solid #747b84;background:#232a33;color:#fff;border-radius:7px;padding:6px 12px;font-size:12px;margin-top:12px}.copy:hover{background:#38404b}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.step{border-top:1px solid #ced2d8;padding:20px 5px}.step span{font-size:12px;color:var(--green);font-weight:700;letter-spacing:.08em}.step h3{font-size:18px;margin:6px 0}.step p{color:var(--sub);font-size:14px;margin:0}.faq details{border-bottom:1px solid var(--line);padding:17px 0}.faq summary{cursor:pointer;font-size:17px;font-weight:650}.faq details p{color:var(--sub);font-size:15px;max-width:850px}.contact{background:#fff;border:1px solid var(--line);border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.contact h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.055em;line-height:1.2;margin:12px 0}.contact p{color:var(--sub);max-width:460px}.wechat{border-radius:20px;background:#f4f6f5;padding:24px}.wechat b{display:block;font-size:30px;letter-spacing:-.035em;margin:8px 0}.wechat .btn{width:100%;margin:8px 0}.contact-links{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}.contact-links a{text-decoration:underline;text-underline-offset:4px}.contact small{color:var(--sub)}footer{margin-top:64px;padding:24px 0 36px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media(max-width:760px){.wrap{padding:0 20px}.nav .wrap{height:60px}.links{gap:12px}.links .hide-mobile{display:none}.links .btn{padding:9px 13px}.hero{padding:66px 0 42px}.hero h1{font-size:clamp(42px,10vw,66px)}.stage{grid-template-columns:1fr;padding:30px 22px;gap:25px;border-radius:25px}.stage-copy{padding:0}.screen{min-height:260px}.strip{grid-template-columns:1fr}.strip>div{padding:15px 20px}.strip b{font-size:20px}.features{grid-template-columns:1fr 1fr}.feature{padding:20px;min-height:0;border-radius:20px}.feature h3{font-size:18px}.callout,.contact{grid-template-columns:1fr;padding:23px}.steps{grid-template-columns:1fr;gap:0}section{padding-top:57px}}@media(max-width:400px){.features{grid-template-columns:1fr}.nav .brand{font-size:16px}.hero .buttons .btn{padding:12px 16px}.mock{width:100%}.stage{padding:22px 16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#language,.idcopy button,.share-link{font:600 13px/1.2 "Avenir Next","PingFang SC",sans-serif;color:inherit;min-height:42px;min-width:44px;background:transparent;border:1px solid color-mix(in srgb,currentColor 26%,transparent);border-radius:9px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+#language:hover,.idcopy button:hover,.share-link:hover{background:color-mix(in srgb,currentColor 7%,transparent);border-color:currentColor}
+.idcopy{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.idcopy b,#wx,#wechat-id,#hero-wechat-id{user-select:all;-webkit-user-select:all}
+#feedback{position:fixed;z-index:999;bottom:22px;left:50%;transform:translateX(-50%);background:#142033;color:white;line-height:1.5;font-size:14px;padding:12px 16px;box-shadow:0 6px 20px #0002;border:1px solid #fff5;border-radius:12px;width:max-content;max-width:calc(100% - 28px)}
+#feedback:empty{display:none}
+#feedback input{display:block;margin:6px 0;background:#fff;color:#111;width:100%;font-size:16px;min-height:42px;border:none;border-radius:5px}
+#feedback button{border:1px solid #fff8;border-radius:6px;font-size:14px;color:white;background:none;padding:7px 10px;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #187cd4;outline-offset:3px}
+html[lang=en] .zh-only,html:not([lang=en]) .en-only{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:root{--bg:#f5f6f2;--ink:#162522;--green:#166346}
+.nav{background:#f5f6f2ee}
+body{font-family:"Avenir Next","PingFang SC",sans-serif}
+.dusk{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:40px 0 28px}
+.release{display:flex;align-items:center;gap:10px;color:var(--green);font-size:14px;font-weight:650}
+.release i{height:9px;width:9px;border-radius:50%;background:#188953;box-shadow:0 0 0 5px #18895319}
+.pitch h1{font-size:clamp(48px,5.85vw,82px);line-height:1.12;font-weight:700;letter-spacing:-.065em;margin:24px 0}
+.pitch em{font-style:normal;color:#377759}
+.pitch p{max-width:29em;color:#53665f;font-size:clamp(16px,1.37vw,19px)}
+.pitch small{display:block;color:#50645d;font-size:13px;margin-top:18px}
+.start{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:28px 0 0;font-size:14px;font-weight:600}
+.start>a.btn{background:#143b2d;border:0;color:white;min-height:52px}
+.start>a+a{color:#235e49;text-decoration:underline;text-underline-offset:5px}
+.sim{position:relative;isolation:isolate;display:grid;justify-items:center;padding:32px 5% 22px;color:white;background:radial-gradient(100% 80% at 100% 12%,#32675c 0%,transparent 65%),radial-gradient(80% 55% at 6% 64%,#225161,transparent),#0a1e29;box-shadow:inset 0 0 1px white,0 18px 36px -22px #16393180;overflow:hidden;border-radius:36px}
+.sim::before,.sim::after{content:"";position:absolute;z-index:-1;left:-15%;width:145%;height:65%;border:1px solid #bdffd545;border-radius:56%;bottom:-13%;background:linear-gradient(173deg,#83e3ad40,transparent 38%);transform:rotate(-18deg)}
+.sim::after{transform:rotate(16deg);bottom:-19%;left:-36%;background:linear-gradient(166deg,#a9fbdd21,#0a192a 60%)}
+.clock{position:relative;width:min(84%,350px);aspect-ratio:1;display:grid;place-items:center}
+.clock svg{width:100%;position:absolute;inset:0}
+#arc{transition:stroke-dasharray .55s cubic-bezier(.2,.76,.2,1);filter:drop-shadow(0 0 5px #a0fbcc66)}
+.readout{text-align:center;font-size:13px;color:#bef2df}
+.readout output{display:block;font:500 clamp(54px,5.3vw,72px)/1.22 "Avenir Next",sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:white}
+.times{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;background:#091b23aa;padding:5px;width:96%;margin:22px 0 0}
+.times button{border:0;background:none;color:white;min-height:46px;cursor:pointer;border-radius:12px;font-size:14px;padding:4px}
+.times [aria-pressed=true]{background:#c2fada;color:#0a3229;font-weight:650;box-shadow:0 2px 10px #061c2433}
+.sim p{font-size:13px;color:#d2e7df;margin:16px 0 0}
+.sim .share-link{border:0;color:#bfffd6;text-decoration:underline;text-underline-offset:4px}
+.strip{margin:14px 0 0}
+@media(max-width:820px){.dusk{grid-template-columns:1fr;gap:28px;padding:38px 0 18px}.pitch{text-align:center}.pitch p{margin:auto}.start,.release{justify-content:center}.sim{width:min(520px,100%);margin:auto}.pitch h1{font-size:clamp(42px,10vw,68px);margin:18px 0}.sim{padding-top:18px}.readout output{font-size:clamp(44px,12vw,72px)}.start{margin-top:20px}}
+@media(max-width:520px){.nav .wrap{gap:8px}.brand{font-size:16px;gap:6px}.brand img{width:26px;height:26px}.links{gap:7px}.links .btn{font-size:12px;padding:9px}.wrap{padding-inline:16px}.pitch small{font-size:12px}.sim{border-radius:24px}.times button{font-size:12px}.times{width:100%;margin-top:12px}.readout{font-size:12px}.start{gap:12px}.start .btn{padding:12px 17px}.code pre{white-space:pre-wrap;overflow-wrap:anywhere}.callout>*{min-width:0}.contact,.step,.feature,.callout{overflow-wrap:anywhere}}
+
+
+.wechat .wxid b{display:inline;font-size:24px}.wxid{margin-bottom:10px;font-weight:600}
+@media(min-width:821px){html[lang=en] .pitch h1{font-size:clamp(40px,4.65vw,62px)}}
+@media(max-width:400px){html[lang=en] .pitch h1{font-size:36px}}
+.pitch p,.pitch small,.section-head p{text-wrap:balance}
+.start>a+a{display:inline-flex;align-items:center;min-height:44px}
+.sim :focus-visible,.code :focus-visible{outline-color:#bcf8da}
+.code ::selection{background:#beffe0;color:#12291f}
+.code .copy{min-height:44px;padding:8px 14px;font-size:14px;font-weight:600}
+.readout time{font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+  .nav .links .btn,.nav .brand{min-height:42px;display:inline-flex;align-items:center}
+  .pitch h1{line-height:1.17}
+  .pitch small{line-height:1.6}
+  .dusk{padding-top:30px;gap:24px}
+  .times button{font-size:13px}
+  .times{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sim p{margin-top:12px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy","https://x.com/AIPMAndy"]},{"@type":"WebSite","@id":"https://aipmandy.github.io/FreeMacOn/#website","name":"FreeMacOn","url":"https://aipmandy.github.io/FreeMacOn/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/FreeMacOn/#webpage","url":"https://aipmandy.github.io/FreeMacOn/","isPartOf":{"@id":"https://aipmandy.github.io/FreeMacOn/#website"}}]}</script>
+<meta property="og:url" content="https://aipmandy.github.io/FreeMacOn/">
+<meta property="og:site_name" content="FreeMacOn">
+<meta property="og:image" content="https://aipmandy.github.io/FreeMacOn/preview.png">
+<meta property="og:image:alt" content="FreeMacOn · Mac 定时保活工具">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aipmandy.github.io/FreeMacOn/preview.png">
 </head><body>
-<nav class="nav" aria-label="主导航"><div class="wrap"><a class="brand" href="#top"><img src="icon.svg" alt="FreeMacOn 应用图标">FreeMacOn</a><div class="links"><a class="hide-mobile" href="#features">功能</a><a class="hide-mobile" href="#safety">安全</a><a href="#contact">联系</a><a class="btn" href="https://github.com/AIPMAndy/FreeMacOn">GitHub ↗</a></div></div></nav>
+<nav class="nav" aria-label="主导航"><div class="wrap"><a class="brand" href="#top"><img src="icon.svg" alt="FreeMacOn 应用图标">FreeMacOn</a><div class="links"><button id="language" type="button" lang="en" aria-label="EN · Switch to English">EN</button><a class="hide-mobile" href="#features">功能</a><a class="hide-mobile" href="#safety">安全</a><a class="hide-mobile" href="#contact">联系</a><a class="btn" href="https://github.com/AIPMAndy/FreeMacOn">GitHub ↗</a></div></div></nav>
 <main id="top" class="wrap">
-<header class="hero"><span class="eyebrow"><span class="dot"></span> Free &amp; open source · v0.2.0 Developer Preview</span><h1>合上 Mac。<br><span>AI 继续工作。</span></h1><p>为长时间运行的 AI 编程、终端任务和本地服务设计的原生 macOS 菜单栏保活工具。屏幕休息，任务继续。</p><div class="buttons"><a class="btn" href="#install">获取开发预览版 ↘</a><a class="btn secondary" href="https://github.com/AIPMAndy/FreeMacOn">查看开源代码 ↗</a></div><div class="fine">MIT 开源 · 无需注册 · 本地运行 · 目标 macOS 13+ · 实际合盖兼容性待验证</div></header>
-<div class="stage"><div class="stage-copy"><span class="eyebrow"><span class="dot"></span> Designed for AI workflows</span><h2>你休息，<br>工作流不必停止。</h2><p>面向 Codex、Claude Code、下载任务与本地开发服务。打开菜单栏，选择需要的保活时长；到期后尝试恢复系统睡眠。</p></div><div><div class="mac" aria-label="FreeMacOn 菜单栏设计示意"><div class="screen"><div class="menubar"><span>◆ Finder　文件　编辑</span><b>ϟ　FreeMacOn　●</b></div><div class="mock"><strong>FreeMacOn</strong><div class="state"><span class="dot"></span>合盖保活 · 设计示意</div><div class="item"><span>普通保活</span><span>开盖</span></div><div class="item"><span>合盖保活</span><span>30 分钟</span></div><div class="item active"><span>合盖保活</span><span>2 小时　✓</span></div><div class="item"><span>合盖保活</span><span>4 / 8 小时</span></div><hr><div class="item"><span>低电量保护</span><span>22%</span></div><div class="item"><span>结束会话</span><span>⏻</span></div></div></div><div class="base"></div></div><p class="demo-label">产品界面示意 · 非真机截图</p></div></div>
+<header class="dusk">
+  <div class="pitch">
+    <div class="release"><i></i> v0.2.0 <span>开发预览版</span></div>
+    <h1>给 Mac 一段<br><em>清醒时间。</em></h1>
+    <p>让终端任务、AI 编程和本地服务在屏幕熄灭后继续运行。用菜单栏选择时长，到点尝试恢复系统睡眠。</p>
+    <div class="start"><a class="btn" href="#install">获取开发预览版 ↓</a><a href="#safety">先看安全说明</a></div>
+    <small>目标 macOS 13+<br>合盖需管理员授权，兼容性待真机验证。</small>
+  </div>
+  <div class="sim">
+    <div class="clock" id="clock">
+      <svg viewBox="0 0 320 320" aria-hidden="true">
+        <defs><linearGradient id="shine"><stop stop-color="#94f6d3"/><stop offset="1" stop-color="#dafaaf"/></linearGradient></defs>
+        <circle cx="160" cy="160" r="151" fill="none" stroke="#cef7e899" stroke-dasharray="1 6.5" stroke-width="5"/>
+        <circle cx="160" cy="160" r="131" fill="none" stroke="#b6f5e124" stroke-width="9"/>
+        <circle id="arc" cx="160" cy="160" r="131" fill="none" stroke="url(#shine)" stroke-linecap="round" pathLength="480" stroke-dasharray="120 480" transform="rotate(-90 160 160)" stroke-width="9"/>
+      </svg>
+      <div class="readout"><span>模拟会话</span><output id="duration" aria-live="polite">02:00</output><span><span id="finish-day">预计结束</span> · <time id="finish"></time></span></div>
+    </div>
+    <div class="times" role="group" aria-label="保活时长"><button type="button" data-minutes="30" aria-pressed="false">30 <span>分钟</span></button><button type="button" data-minutes="120" aria-pressed="true">2 <span>小时</span></button><button type="button" data-minutes="240" aria-pressed="false">4 <span>小时</span></button><button type="button" data-minutes="480" aria-pressed="false">8 <span>小时</span></button></div>
+    <p>预览时长，不会更改 Mac 设置。</p>
+    <button class="share-link" data-share>复制预览链接</button>
+  </div>
+</header>
 <div class="strip"><div><b>¥0</b><span>自由获取源码，MIT 许可</span></div><div><b>30 min – 8 h</b><span>定时合盖保活设计</span></div><div><b>22%</b><span>电池供电低电量停止阈值</span></div></div>
 <section id="features"><div class="section-head"><span class="eyebrow">01 / Features</span><h2>简单一点，可靠一点。</h2><p>普通保活与系统级合盖保活明确分开。只为持续运行任务增加必要的能力。</p></div><div class="features"><article class="feature"><div class="symbol" aria-hidden="true">ϟ</div><h3>合盖保活</h3><p>定时系统睡眠覆盖，开启时由 macOS 请求管理员授权，须在目标机型上验证。</p></article><article class="feature"><div class="symbol" aria-hidden="true">◷</div><h3>按需定时</h3><p>30 分钟、2 小时、4 小时、8 小时；普通开盖保活可不限时。</p></article><article class="feature"><div class="symbol" aria-hidden="true">▰</div><h3>电量保护</h3><p>使用电池且低于或等于 22% 时尝试停止会话，避免继续耗电。</p></article><article class="feature"><div class="symbol" aria-hidden="true">◎</div><h3>热压力保护</h3><p>监测 macOS 热压力，达到严重或临界状态时尝试恢复睡眠。</p></article><article class="feature"><div class="symbol" aria-hidden="true">↻</div><h3>独立恢复机制</h3><p>双层独立恢复机制，检查会话心跳、超时和系统状态；异常时仅针对本会话尝试恢复并回读。</p></article><article class="feature"><div class="symbol" aria-hidden="true">⌘</div><h3>原生菜单栏</h3><p>Swift / AppKit，中英文菜单；可选登录启动应用，不默认开启保活会话。</p></article></div></section>
 <section id="safety"><div class="section-head"><span class="eyebrow">02 / Safety first</span><h2>保活不是关闭所有保护。</h2><p>合盖保活会改变系统级睡眠设置。保持明确的授权、可撤销的会话和必要的保护边界。</p></div><div class="callout"><div><div class="status">开发预览 · 真机验收待完成</div><h3>安全设计</h3><ul><li>不修改 sudoers、SIP、Gatekeeper 或锁屏设置。</li><li>应用不主动联网、无遥测、无账号；点击文档时打开浏览器。</li><li>拒绝接管已有睡眠覆盖；不与其他保活工具同时运行。</li><li>执行前校验特权 helper 摘要；恢复失败提示手动恢复，不承诺所有异常均可自动处理。</li></ul><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/SECURITY.md">阅读安全说明 ↗</a></div><div><h3>必须注意</h3><p>合盖运行的 Mac 只能放在通风硬质桌面。不要放入电脑包、被褥或封闭空间。先做一分钟合盖及恢复测试，未通过前不要无人值守运行。</p><p>GUI 点击、锁屏截图、网络和外设行为需要分别验证。预览版未公证，不能保证适配所有 macOS 和 MacBook 型号。</p><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/VALIDATION.md">查看真机验收清单 ↗</a> <br><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/ADVERSARIAL-AUDIT.md">对抗式工程审核 ↗</a> · <a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/RELEASE-GATES.md">正式发布门槛 ↗</a></div></div></section>
 <section id="install"><div class="section-head"><span class="eyebrow">03 / Get started</span><h2>从源码开始。</h2><p>开发预览版，目标 macOS 13 及以上。需要 Xcode Command Line Tools。也可在 GitHub Releases 获取 CI 通过后生成的通用预览安装包及 SHA256 校验文件。正式签名、公证的安装包尚未发布。</p></div><div class="callout"><div><h3>在 Mac 上构建安装</h3><p>应用将安装在 ~/Applications；安装脚本不会覆盖现有应用。请先退出其他保活工具。</p><div class="contact-links"><a href="https://github.com/AIPMAndy/FreeMacOn/archive/refs/heads/main.zip">下载源码 ZIP</a><a href="https://github.com/AIPMAndy/FreeMacOn/actions">构建记录</a><a href="https://github.com/AIPMAndy/FreeMacOn/releases">版本发布</a></div></div><div class="code"><pre id="cmd">git clone https://github.com/AIPMAndy/FreeMacOn.git
 cd FreeMacOn
-bash scripts/install.sh</pre><button class="copy" type="button" data-copy="cmd">复制命令</button></div></div><div class="steps"><article class="step"><span>STEP 01</span><h3>构建并启动</h3><p>按需先运行 xcode-select --install 安装开发工具。</p></article><article class="step"><span>STEP 02</span><h3>选择保活模式</h3><p>先验证普通保活，再开启 30 分钟合盖会话，确认授权与启用状态；离开前主动锁屏。</p></article><article class="step"><span>STEP 03</span><h3>验证并恢复</h3><p>运行 scripts/verify-lid.sh，实际合盖约一分钟，确认没有明显执行中断；结束会话并确认正常睡眠。</p></article></div></section>
+bash scripts/install.sh</pre><button class="copy" type="button" data-copy="cmd" aria-live="polite">复制命令</button></div></div><div class="steps"><article class="step"><span>STEP 01</span><h3>构建并启动</h3><p>按需先运行 xcode-select --install 安装开发工具。</p></article><article class="step"><span>STEP 02</span><h3>选择保活模式</h3><p>先验证普通保活，再开启 30 分钟合盖会话，确认授权与启用状态；离开前主动锁屏。</p></article><article class="step"><span>STEP 03</span><h3>验证并恢复</h3><p>运行 scripts/verify-lid.sh，实际合盖约一分钟，确认没有明显执行中断；结束会话并确认正常睡眠。</p></article></div></section>
 <section class="faq" id="faq"><div class="section-head"><span class="eyebrow">04 / FAQ</span><h2>常见问题。</h2></div><details><summary>FreeMacOn 和 Amphetamine 是什么关系？</summary><p>FreeMacOn 是独立的 MIT 开源项目，参考公开技术资料与产品思路，不隶属于 Amphetamine 或 Apple。</p></details><details><summary>可以让 Codex、Claude Code 一直工作吗？</summary><p>终端进程和本地任务是主要设计场景；工具自身限时、网络中断、锁屏与 GUI 操控限制仍然可能造成中断。请实际验证，不要把保活当作任务成功保证。</p></details><details><summary>为什么合盖模式需要管理员授权？</summary><p>普通开盖保活只需 caffeinate，合盖模式涉及 pmset 系统级覆盖。项目设计为每次授权，不创建永久免密 sudo 规则。</p></details><details><summary>如果退出后 Mac 仍不睡眠怎么办？</summary><p>先结束其他保活工具，确认 FreeMacOn 已停止，再运行 sudo pmset -a disablesleep 0，并以 pmset -g 核验。恢复后若仍有残留守护锁请重启。详见安全文档。</p></details><details><summary>是否已经有可直接安装的正式版？</summary><p>目前为开发预览，原生构建、签名、真实合盖和异常恢复以 GitHub Actions 与真机验收记录为准。尚未提供 Developer ID 签名或公证版。</p></details></section>
-<section id="contact"><div class="contact"><div><span class="eyebrow">05 / Built by AI Chief Andy</span><h2>把 AI 真正用起来。</h2><p>AI 酋长 Andy · 星觉科技。持续开源实用 AI 工具，也提供企业 AI 获客、高管 AI 陪跑与个人 AI + IP 实战服务。</p><div class="contact-links"><a href="https://metaver.vip/">个人官网</a><a href="https://www.a6no1.cn/">星觉科技</a><a href="https://x.com/AIPMAndy">X</a><a href="https://www.threads.com/@andyaipm">Threads</a><a href="https://t.me/AIPMAndy">Telegram</a><a href="https://github.com/AIPMAndy">GitHub</a></div><p><a href="https://metaver.vip/services">了解服务与合作 ↗</a></p></div><div class="wechat"><span class="status">微信 / WECHAT</span><b id="wx">AIPMAndy</b><small>添加时请备注：FreeMacOn + 合作 / 交流 / 问题反馈</small><button class="btn" type="button" data-copy="wx">复制微信号</button><small>工具免费使用，无需添加微信即可获取源码。</small></div></div></section>
+<section id="contact"><div class="contact"><div><span class="eyebrow">05 / Built by AI Chief Andy</span><h2>把 AI 真正用起来。</h2><p>AI 酋长 Andy · 星觉科技。持续开源实用 AI 工具，也提供企业 AI 获客、高管 AI 陪跑与个人 AI + IP 实战服务。</p><div class="contact-links"><a href="https://metaver.vip/">个人官网</a><a href="https://www.a6no1.cn/">公司官网</a><a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy</a><a href="https://www.threads.com/@andyaipm">Threads</a><a href="https://t.me/AIPMAndy">Telegram</a><a href="https://github.com/AIPMAndy">GitHub</a></div><p><a href="https://metaver.vip/services">了解服务与合作 ↗</a></p></div><div class="wechat"><div class="wxid">微信 <b id="wx">AIPMAndy</b></div><small>添加时请备注：FreeMacOn + 合作 / 交流 / 问题反馈</small><button class="btn" type="button" data-copy="wx" aria-live="polite">复制微信号</button><small>工具免费使用，无需添加微信即可获取源码。</small></div></div></section>
 </main><footer><div class="wrap"><span>© AI 酋长 Andy · 星觉科技 · MIT License</span><span><a href="https://github.com/AIPMAndy/FreeMacOn/issues">问题反馈</a> · <a href="https://github.com/AIPMAndy/FreeMacOn">源码</a> · <a href="#top">回到顶部 ↑</a></span></div></footer>
-<script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',async function(){var s=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(s);var old=b.textContent;b.textContent='已复制';setTimeout(function(){b.textContent=old},1600)}catch(e){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='请手动复制'}})});</script>
-</body></html>
+<script>
+document.querySelectorAll('[data-copy]').forEach(button => {
+  const original = button.textContent;
+  const source = document.getElementById(button.dataset.copy);
+  let timer;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = '已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = '已选中，请手动复制';
+    }
+    timer = setTimeout(() => { button.textContent = original; }, 1600);
+  });
+});
+</script>
+<script>// Localized interface, including text added by the app after the first render.
+(() => {
+  const key = 'FreeMacOn:language';
+  const words = {
+  "明天结束": "Ends tomorrow",
+  "已选中，请手动复制": "Selected. Copy manually.",
+  "微信": "WeChat",
+  "微信 AIPMAndy": "WeChat AIPMAndy",
+  "微信号": "WeChat ID",
+  "复制": "Copy",
+  "复制微信号": "Copy WeChat ID",
+  "已复制": "Copied",
+  "已选中": "Selected",
+  "请手动复制": "Select and copy",
+  "复制微信号 AIPMAndy": "Copy WeChat ID AIPMAndy",
+  "个人官网": "Personal site",
+  "公司官网": "Company site",
+  "星觉科技": "Company site",
+  "个人官网 ↗": "Personal site ↗",
+  "联系": "Contact",
+  "问题反馈": "Feedback",
+  "回到顶部 ↑": "Back to top ↑",
+  "主导航": "Main navigation",
+  "跳至正文": "Skip to content",
+  "分享": "Share",
+  "复制链接": "Copy link",
+  "复制失败，请手动选中复制": "Copy manually",
+  "复制链接失败，请手动复制": "Select the link to copy it",
+  "已复制链接": "Link copied",
+  "手动复制": "Copy manually",
+  "切换到深色模式": "Switch to dark mode",
+  "切换到浅色模式": "Switch to light mode",
+  "切换深浅色模式": "Toggle theme",
+  "深色": "Dark",
+  "浅色": "Light",
+  "全部": "All",
+  "免费开源": "Free and open source",
+  "联系作者": "Contact",
+  "咨询与服务": "Consulting",
+  "关于作者": "About Andy",
+  "自由获取源码，MIT 许可": "MIT-licensed source",
+  "定时合盖保活设计": "Closed-lid timer options",
+  "电池供电低电量停止阈值": "Battery cutoff on battery power",
+  "简单一点，可靠一点。": "What stays awake?",
+  "普通保活与系统级合盖保活明确分开。只为持续运行任务增加必要的能力。": "With the lid open, the app prevents idle sleep. Closing the lid requires a separate system override.",
+  "合盖保活": "Closed-lid mode",
+  "定时系统睡眠覆盖，开启时由 macOS 请求管理员授权，须在目标机型上验证。": "macOS asks for administrator approval for each timed override. Test it on your Mac first.",
+  "按需定时": "Session timer",
+  "30 分钟、2 小时、4 小时、8 小时；普通开盖保活可不限时。": "Choose 30 minutes, 2, 4 or 8 hours. Open-lid sessions can also run without a timer.",
+  "电量保护": "Battery cutoff",
+  "使用电池且低于或等于 22% 时尝试停止会话，避免继续耗电。": "On battery power, the app tries to end the session at or below 22%.",
+  "热压力保护": "Thermal protection",
+  "监测 macOS 热压力，达到严重或临界状态时尝试恢复睡眠。": "Serious or critical thermal pressure triggers an attempt to restore normal sleep.",
+  "独立恢复机制": "Independent recovery",
+  "双层独立恢复机制，检查会话心跳、超时和系统状态；异常时仅针对本会话尝试恢复并回读。": "Two monitors check the heartbeat, deadline and system state. Recovery targets this session and reads the setting back.",
+  "原生菜单栏": "Native menu bar",
+  "Swift / AppKit，中英文菜单；可选登录启动应用，不默认开启保活会话。": "Swift and AppKit with English and Chinese menus. You can launch the app at login without starting a session.",
+  "保活不是关闭所有保护。": "Before you close the lid",
+  "合盖保活会改变系统级睡眠设置。保持明确的授权、可撤销的会话和必要的保护边界。": "Closed-lid mode changes system sleep settings. Review the permission prompt and test that normal sleep returns after the session.",
+  "开发预览 · 真机验收待完成": "Developer preview · hardware validation pending",
+  "安全设计": "Built-in safeguards",
+  "不修改 sudoers、SIP、Gatekeeper 或锁屏设置。": "Leaves sudoers, SIP, Gatekeeper and screen lock settings alone.",
+  "应用不主动联网、无遥测、无账号；点击文档时打开浏览器。": "No telemetry or account. Documentation links open in your browser.",
+  "拒绝接管已有睡眠覆盖；不与其他保活工具同时运行。": "The app refuses to take over a sleep override. Quit other keep-awake utilities first.",
+  "执行前校验特权 helper 摘要；恢复失败提示手动恢复，不承诺所有异常均可自动处理。": "The app checks the helper digest before running it. Some failures still require manual recovery.",
+  "阅读安全说明 ↗": "Read the security notes ↗",
+  "必须注意": "Keep your Mac ventilated",
+  "合盖运行的 Mac 只能放在通风硬质桌面。不要放入电脑包、被褥或封闭空间。先做一分钟合盖及恢复测试，未通过前不要无人值守运行。": "Leave it on a hard, ventilated surface. Never put a running Mac in a bag, bedding or an enclosure. Supervise a one-minute test and check that normal sleep returns.",
+  "GUI 点击、锁屏截图、网络和外设行为需要分别验证。预览版未公证，不能保证适配所有 macOS 和 MacBook 型号。": "Verify GUI automation, locked-screen capture, networking and peripherals separately. This preview is not notarized. Compatibility varies by Mac and macOS version.",
+  "查看真机验收清单 ↗": "Hardware test checklist ↗",
+  "对抗式工程审核 ↗": "Engineering audit ↗",
+  "正式发布门槛 ↗": "Release criteria ↗",
+  "从源码开始。": "Build from source",
+  "开发预览版，目标 macOS 13 及以上。需要 Xcode Command Line Tools。也可在 GitHub Releases 获取 CI 通过后生成的通用预览安装包及 SHA256 校验文件。正式签名、公证的安装包尚未发布。": "This developer preview targets macOS 13+ and needs Xcode Command Line Tools. Check GitHub Releases for CI-built universal previews and SHA256 files. A signed, notarized release is still pending.",
+  "在 Mac 上构建安装": "Install on a Mac",
+  "应用将安装在 ~/Applications；安装脚本不会覆盖现有应用。请先退出其他保活工具。": "The script installs in ~/Applications and leaves existing installations intact. Quit other keep-awake utilities first.",
+  "下载源码 ZIP": "Source ZIP",
+  "构建记录": "Build history",
+  "版本发布": "Releases",
+  "复制命令": "Copy commands",
+  "构建并启动": "Build and launch",
+  "按需先运行 xcode-select --install 安装开发工具。": "Install the developer tools with xcode-select --install if needed.",
+  "选择保活模式": "Choose a mode",
+  "先验证普通保活，再开启 30 分钟合盖会话，确认授权与启用状态；离开前主动锁屏。": "Test idle protection first, then authorize a 30-minute closed-lid session. Check its status and lock the screen before stepping away.",
+  "验证并恢复": "Check recovery",
+  "运行 scripts/verify-lid.sh，实际合盖约一分钟，确认没有明显执行中断；结束会话并确认正常睡眠。": "Run scripts/verify-lid.sh and close the lid for a minute. Look for gaps, end the session and confirm normal sleep.",
+  "常见问题。": "Questions",
+  "FreeMacOn 和 Amphetamine 是什么关系？": "Is FreeMacOn connected to Amphetamine?",
+  "FreeMacOn 是独立的 MIT 开源项目，参考公开技术资料与产品思路，不隶属于 Amphetamine 或 Apple。": "This independent MIT project uses public technical references. It has no affiliation with Amphetamine or Apple.",
+  "可以让 Codex、Claude Code 一直工作吗？": "Will Codex or Claude Code keep running?",
+  "终端进程和本地任务是主要设计场景；工具自身限时、网络中断、锁屏与 GUI 操控限制仍然可能造成中断。请实际验证，不要把保活当作任务成功保证。": "Terminal jobs and local services are the main use cases. Tool timeouts, lost connectivity and screen lock can still interrupt work. Test your workflow.",
+  "为什么合盖模式需要管理员授权？": "Why does closing the lid require administrator approval?",
+  "普通开盖保活只需 caffeinate，合盖模式涉及 pmset 系统级覆盖。项目设计为每次授权，不创建永久免密 sudo 规则。": "Open-lid sessions use caffeinate. The closed-lid override uses pmset and requests approval per session without adding a permanent sudo rule.",
+  "如果退出后 Mac 仍不睡眠怎么办？": "What if my Mac stays awake after quitting?",
+  "先结束其他保活工具，确认 FreeMacOn 已停止，再运行 sudo pmset -a disablesleep 0，并以 pmset -g 核验。恢复后若仍有残留守护锁请重启。详见安全文档。": "Close other keep-awake tools and confirm FreeMacOn has stopped. Restore sleep with sudo pmset -a disablesleep 0 and check pmset -g. If a stale lock remains after recovery, restart. See the security notes.",
+  "是否已经有可直接安装的正式版？": "Is there a stable installer?",
+  "目前为开发预览，原生构建、签名、真实合盖和异常恢复以 GitHub Actions 与真机验收记录为准。尚未提供 Developer ID 签名或公证版。": "This is a developer preview. Check GitHub Actions and hardware reports for build, signing and recovery results. Developer ID signing and notarization are still pending.",
+  "把 AI 真正用起来。": "Talk to Andy",
+  "AI 酋长 Andy · 星觉科技。持续开源实用 AI 工具，也提供企业 AI 获客、高管 AI 陪跑与个人 AI + IP 实战服务。": "Andy publishes open-source AI tools and helps businesses and individuals put AI to work.",
+  "了解服务与合作 ↗": "Services and collaboration ↗",
+  "微信 / WECHAT": "WeChat",
+  "添加时请备注：FreeMacOn + 合作 / 交流 / 问题反馈": "Mention FreeMacOn and the issue or collaboration you have in mind.",
+  "工具免费使用，无需添加微信即可获取源码。": "The source is free to download without adding a contact.",
+  "© AI 酋长 Andy · 星觉科技 · MIT License": "© Andy · Xingjue Technology · MIT License",
+  "源码": "Source",
+  "功能": "Features",
+  "安全": "Safety",
+  "FreeMacOn 应用图标": "FreeMacOn app icon",
+  "给 Mac 一段": "Keep your Mac",
+  "清醒时间。": "awake on a timer.",
+  "让终端任务、AI 编程和本地服务在屏幕熄灭后继续运行。用菜单栏选择时长，到点尝试恢复系统睡眠。": "Keep terminal jobs, coding agents and local services running while the display sleeps. Set a timer in the menu bar to restore normal sleep.",
+  "获取开发预览版 ↓": "Get the preview ↓",
+  "先看安全说明": "Read safety notes",
+  "合盖需管理员授权，兼容性待真机验证。": "Closing the lid requires admin approval. Hardware validation is pending.",
+  "模拟会话": "Session preview",
+  "保活时长": "Session length",
+  "预计结束": "Ends at",
+  "预览时长，不会更改 Mac 设置。": "Preview only. Your Mac settings stay unchanged.",
+  "分钟": "min",
+  "小时": "hr",
+  "复制预览链接": "Copy preview link",
+  "目标 macOS 13+": "Targeting macOS 13+",
+  "开发预览版": "Developer preview",
+  "打开联系信息": "Contact Andy"
+};
+  const toggle = document.getElementById('language');
+  const root = document.documentElement;
+  const originalTitle = document.title;
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  let english = saved ? saved === 'en' : !/^zh\b/i.test(navigator.language);
+  const originals = new WeakMap();
+
+  function translate(value) {
+    if (Object.hasOwn(words, value)) return words[value];
+
+    return value;
+  }
+  function localize(node, prop) {
+    const initial = prop ? node.getAttribute(prop) : node.nodeValue;
+    if (!initial) return;
+    const memory = originals.get(node);
+    const last = memory?.[prop];
+    const source = last?.result === initial ? last.source : initial;
+    const result = english ? source.replace(source.trim(), () => translate(source.trim())) : source;
+    if (result === initial) return;
+    if (prop) node.setAttribute(prop, result);
+    else node.nodeValue = result;
+    originals.set(node, {...memory, [prop]: {source, result}});
+  }
+  function visit(node) {
+    if (node.nodeType === 3) {
+      if (node.nodeValue.trim()) localize(node, '');
+      return;
+    }
+    if (node.nodeType !== 1 || node.matches('script,style,pre,svg,[data-original],#language')) return;
+    for (const attr of ['aria-label','placeholder','title','alt']) {
+      if (node.hasAttribute(attr)) localize(node,attr);
+    }
+    node.childNodes.forEach(visit);
+  }
+  const updates = new MutationObserver(records => {
+    if (!english) return;
+    for (const change of records) {
+      if (change.target.closest('pre,script,style,[data-original],#language')) continue;
+      if (change.attributeName) localize(change.target,change.attributeName);
+      else change.addedNodes.forEach(visit);
+    }
+  });
+  function setLanguage() {
+    updates.disconnect();
+    root.lang = english ? 'en' : 'zh-CN';
+    document.title = english ? "FreeMacOn \u00b7 A menu bar timer for long-running Mac tasks" : originalTitle;
+    toggle.textContent = english ? '中文' : 'EN';
+    toggle.lang = english ? 'zh-CN' : 'en';
+    toggle.setAttribute('aria-label',english ? '切换到中文' : 'EN · Switch to English');
+    visit(document.body);
+    if (english) updates.observe(document.body, {subtree:true,childList:true,attributeFilter:['aria-label','title','placeholder']});
+    document.dispatchEvent(new CustomEvent('languagechange',{detail:root.lang}));
+  }
+  toggle.addEventListener('click', () => {
+    english = !english;
+    try { localStorage.setItem(key,english ? 'en' : 'zh'); } catch {}
+    setLanguage();
+  });
+  setLanguage();
+})();
+
+(() => {
+  const message = document.createElement('div');
+  message.id = 'feedback';
+  message.role = 'status';
+  message.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    message.querySelector('button')?.click();
+  });
+  document.body.append(message);
+  let timer;
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-andy], [data-share]');
+    if (!button) return;
+    const contact = button.hasAttribute('data-andy');
+    const text = contact ? 'AIPMAndy' : button.dataset.share || document.querySelector('link[rel=canonical]').href;
+    clearTimeout(timer);
+    const en = document.documentElement.lang === 'en';
+    try {
+      await navigator.clipboard.writeText(text);
+      message.textContent = contact ? (en ? 'WeChat ID copied' : '已复制微信号 AIPMAndy') : (en ? 'Link copied' : '已复制链接');
+      timer = setTimeout(() => message.replaceChildren(), 2400);
+    } catch {
+      const input = document.createElement('input');
+      const close = document.createElement('button');
+      input.value = text;
+      input.readOnly = true;
+      const help = en ? 'Select and copy manually' : '请长按或选中后手动复制';
+      input.setAttribute('aria-label',help);
+      close.textContent = en ? 'Close' : '关闭';
+      close.onclick = () => { message.replaceChildren(); button.focus(); };
+      message.replaceChildren(help, input, close);
+      input.focus(); input.select();
+    }
+  });
+})();
+
+(() => {
+  const times = [...document.querySelectorAll('[data-minutes]')];
+  const share = document.querySelector('[data-share]');
+  const url = new URL(document.querySelector('[rel=canonical]').href);
+  const pad = n => String(n).padStart(2, '0');
+  function display(choice) {
+    const mins = Number(choice.dataset.minutes);
+    times.forEach(button => button.setAttribute('aria-pressed',String(button === choice)));
+    document.getElementById('duration').textContent = pad(Math.floor(mins / 60)) + ':' + pad(mins % 60);
+    const now = new Date();
+    const end = new Date(now.getTime() + mins * 60000);
+    document.getElementById('finish-day').textContent =
+      end.toDateString() === now.toDateString() ? '预计结束' : '明天结束';
+    document.getElementById('finish').textContent = pad(end.getHours()) + ':' + pad(end.getMinutes());
+    document.getElementById('arc').setAttribute('stroke-dasharray',mins+' 480');
+    url.searchParams.set('minutes',mins);
+    share.dataset.share = url.href;
+  }
+  times.forEach(button => button.addEventListener('click', () => display(button)));
+  const initial = new URLSearchParams(location.search).get('minutes');
+  display(times.find(button => button.dataset.minutes === initial) || times[1]);
+  setInterval(() => display(times.find(button => button.ariaPressed === 'true') || times[1]), 60000);
+})();
+</script></body></html>
