@@ -72,6 +72,34 @@ body{font-family:"Avenir Next","PingFang SC",sans-serif}
   .times{grid-template-columns:repeat(4,minmax(0,1fr))}
   .sim p{margin-top:12px}
 }
+#session{scroll-margin-top:88px}
+.duration-picker{margin-top:12px;display:grid;width:100%;max-width:470px;grid-template-columns:minmax(66px,1fr) auto;gap:6px 10px;align-items:center}
+.duration-picker label,.duration-picker output{grid-column:1/-1;color:#dcf9ef;font-size:14px;line-height:1.5;text-align:left}
+.duration-picker output:empty{display:none}
+.duration-picker input,.duration-picker button{border:1px solid #98cabc;border-radius:9px;padding:8px 11px;font:inherit;min-height:44px;min-width:0}
+.duration-picker input{font-size:16px;background:#0a212a;color:white}
+.duration-picker input::placeholder{color:#ade2d4}
+.duration-picker button{font-size:14px;font-weight:650;cursor:pointer;background:#c2fada;color:#0a3229}
+.duration-picker input[aria-invalid=true]{border-color:#ffb79f}
+.duration-picker input[aria-invalid=true]~output{color:#ffd1b9}
+.sim .clock{width:min(78%,305px)}
+@media(max-width:820px){.sim .clock{width:min(85%,268px)}}
+@media print{.duration-picker{display:none}}
+#inquiry{--brief-accent:#105444;--brief-bg:#e8f5ef;margin:12px 0 16px;max-width:100%;min-width:0;border:0;padding:0;color:inherit;letter-spacing:normal;font:inherit;text-align:left;box-shadow:none;background:transparent}
+#inquiry>summary{font-family:inherit;font-size:14px;line-height:1.55;font-weight:600;padding:11px 4px;scroll-margin-block:142px;min-height:44px;list-style:revert;cursor:pointer;display:list-item;overflow-wrap:anywhere;text-wrap:pretty}
+#inquiry>summary::after{content:none}
+#inquiry>summary::marker{color:currentColor}
+#inquiry .brief-body{background:var(--brief-bg);color:#1b292b;padding:clamp(14px,2vw,22px);border-radius:12px;max-width:680px;border-left:4px solid var(--brief-accent)}
+#inquiry .brief-body p,#inquiry label,#inquiry #brief-status{font-size:14px;line-height:1.6;color:inherit;margin:0;max-width:100%;font-weight:400}
+#inquiry label{display:block;margin:14px 0 6px;font-weight:650}
+#inquiry textarea{font:inherit;font-size:16px;line-height:1.55;background:#fff;color:#1b292b;display:block;box-sizing:border-box;width:100%;min-width:0;border:1px solid #778782;padding:10px 12px;border-radius:7px;resize:vertical;margin:0 0 10px;min-height:12em;scroll-margin-block:142px}
+#inquiry .brief-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:14px}
+#inquiry .brief-actions :is(a,button){font:inherit;font-weight:600;font-size:14px;line-height:1.4;display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+#inquiry .brief-actions a{color:var(--brief-accent);text-decoration:underline;text-underline-offset:3px}
+#inquiry .brief-actions button{border:0;background:var(--brief-accent);color:white;padding:9px 14px;border-radius:8px}
+#inquiry #brief-status:not(:empty){margin-top:8px}
+#inquiry .brief-body :focus-visible{outline:3px solid #135d9b;outline-offset:3px}
+@media print{#inquiry{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy","https://x.com/AIPMAndy"]},{"@type":"WebSite","@id":"https://aipmandy.github.io/FreeMacOn/#website","name":"FreeMacOn","url":"https://aipmandy.github.io/FreeMacOn/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/FreeMacOn/#webpage","url":"https://aipmandy.github.io/FreeMacOn/","isPartOf":{"@id":"https://aipmandy.github.io/FreeMacOn/#website"}}]}</script>
 <meta property="og:url" content="https://aipmandy.github.io/FreeMacOn/">
@@ -92,7 +120,7 @@ body{font-family:"Avenir Next","PingFang SC",sans-serif}
     <div class="start"><a class="btn" href="#install">获取开发预览版 ↓</a><a href="#safety">先看安全说明</a></div>
     <small>目标 macOS 13+<br>合盖需管理员授权，兼容性待真机验证。</small>
   </div>
-  <div class="sim">
+  <div class="sim" id="session">
     <div class="clock" id="clock">
       <svg viewBox="0 0 320 320" aria-hidden="true">
         <defs><linearGradient id="shine"><stop stop-color="#94f6d3"/><stop offset="1" stop-color="#dafaaf"/></linearGradient></defs>
@@ -103,11 +131,30 @@ body{font-family:"Avenir Next","PingFang SC",sans-serif}
       <div class="readout"><span>模拟会话</span><output id="duration" aria-live="polite">02:00</output><span><span id="finish-day">预计结束</span> · <time id="finish"></time></span></div>
     </div>
     <div class="times" role="group" aria-label="保活时长"><button type="button" data-minutes="30" aria-pressed="false">30 <span>分钟</span></button><button type="button" data-minutes="120" aria-pressed="true">2 <span>小时</span></button><button type="button" data-minutes="240" aria-pressed="false">4 <span>小时</span></button><button type="button" data-minutes="480" aria-pressed="false">8 <span>小时</span></button></div>
+    <form class="duration-picker" id="time-plan" novalidate>
+      <label for="task-length">任务预计用时（分钟）</label>
+      <input id="task-length" type="number" min="1" max="480" step="1" placeholder="95" inputmode="numeric" aria-describedby="plan-result" required>
+      <button type="submit" id="suggest-time">选合适的时长</button>
+      <output id="plan-result" for="task-length" role="status"></output>
+    </form>
     <p>预览时长，不会更改 Mac 设置。</p>
     <button class="share-link" data-share>复制预览链接</button>
   </div>
 </header>
-<div class="strip"><div><b>¥0</b><span>自由获取源码，MIT 许可</span></div><div><b>30 min – 8 h</b><span>定时合盖保活设计</span></div><div><b>22%</b><span>电池供电低电量停止阈值</span></div></div>
+<details id="inquiry">
+  <summary>咨询提纲 · 整理长任务工作流</summary>
+  <div class="brief-body">
+    <p>如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。</p>
+    <label for="brief-draft">编辑咨询提纲</label>
+    <textarea id="brief-draft" rows="6" maxlength="900" autocomplete="off" spellcheck="false" aria-describedby="brief-note"></textarea>
+    <p id="brief-note">只在本页编辑。请勿填入密码、地址或内部资料。复制后可自行发给微信 AIPMAndy。</p>
+    <div class="brief-actions">
+      <button type="button" id="copy-brief">复制提纲</button>
+      <a id="consult-scope" href="https://www.a6no1.cn/contact" target="_blank" rel="noopener noreferrer">查看咨询流程 ↗</a>
+    </div>
+    <div id="brief-status" role="status"></div>
+  </div>
+</details><div class="strip"><div><b>¥0</b><span>自由获取源码，MIT 许可</span></div><div><b>30 min – 8 h</b><span>定时合盖保活设计</span></div><div><b>22%</b><span>电池供电低电量停止阈值</span></div></div>
 <section id="features"><div class="section-head"><span class="eyebrow">01 / Features</span><h2>简单一点，可靠一点。</h2><p>普通保活与系统级合盖保活明确分开。只为持续运行任务增加必要的能力。</p></div><div class="features"><article class="feature"><div class="symbol" aria-hidden="true">ϟ</div><h3>合盖保活</h3><p>定时系统睡眠覆盖，开启时由 macOS 请求管理员授权，须在目标机型上验证。</p></article><article class="feature"><div class="symbol" aria-hidden="true">◷</div><h3>按需定时</h3><p>30 分钟、2 小时、4 小时、8 小时；普通开盖保活可不限时。</p></article><article class="feature"><div class="symbol" aria-hidden="true">▰</div><h3>电量保护</h3><p>使用电池且低于或等于 22% 时尝试停止会话，避免继续耗电。</p></article><article class="feature"><div class="symbol" aria-hidden="true">◎</div><h3>热压力保护</h3><p>监测 macOS 热压力，达到严重或临界状态时尝试恢复睡眠。</p></article><article class="feature"><div class="symbol" aria-hidden="true">↻</div><h3>独立恢复机制</h3><p>双层独立恢复机制，检查会话心跳、超时和系统状态；异常时仅针对本会话尝试恢复并回读。</p></article><article class="feature"><div class="symbol" aria-hidden="true">⌘</div><h3>原生菜单栏</h3><p>Swift / AppKit，中英文菜单；可选登录启动应用，不默认开启保活会话。</p></article></div></section>
 <section id="safety"><div class="section-head"><span class="eyebrow">02 / Safety first</span><h2>保活不是关闭所有保护。</h2><p>合盖保活会改变系统级睡眠设置。保持明确的授权、可撤销的会话和必要的保护边界。</p></div><div class="callout"><div><div class="status">开发预览 · 真机验收待完成</div><h3>安全设计</h3><ul><li>不修改 sudoers、SIP、Gatekeeper 或锁屏设置。</li><li>应用不主动联网、无遥测、无账号；点击文档时打开浏览器。</li><li>拒绝接管已有睡眠覆盖；不与其他保活工具同时运行。</li><li>执行前校验特权 helper 摘要；恢复失败提示手动恢复，不承诺所有异常均可自动处理。</li></ul><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/SECURITY.md">阅读安全说明 ↗</a></div><div><h3>必须注意</h3><p>合盖运行的 Mac 只能放在通风硬质桌面。不要放入电脑包、被褥或封闭空间。先做一分钟合盖及恢复测试，未通过前不要无人值守运行。</p><p>GUI 点击、锁屏截图、网络和外设行为需要分别验证。预览版未公证，不能保证适配所有 macOS 和 MacBook 型号。</p><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/VALIDATION.md">查看真机验收清单 ↗</a> <br><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/ADVERSARIAL-AUDIT.md">对抗式工程审核 ↗</a> · <a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/RELEASE-GATES.md">正式发布门槛 ↗</a></div></div></section>
 <section id="install"><div class="section-head"><span class="eyebrow">03 / Get started</span><h2>从源码开始。</h2><p>开发预览版，目标 macOS 13 及以上。需要 Xcode Command Line Tools。也可在 GitHub Releases 获取 CI 通过后生成的通用预览安装包及 SHA256 校验文件。正式签名、公证的安装包尚未发布。</p></div><div class="callout"><div><h3>在 Mac 上构建安装</h3><p>应用将安装在 ~/Applications；安装脚本不会覆盖现有应用。请先退出其他保活工具。</p><div class="contact-links"><a href="https://github.com/AIPMAndy/FreeMacOn/archive/refs/heads/main.zip">下载源码 ZIP</a><a href="https://github.com/AIPMAndy/FreeMacOn/actions">构建记录</a><a href="https://github.com/AIPMAndy/FreeMacOn/releases">版本发布</a></div></div><div class="code"><pre id="cmd">git clone https://github.com/AIPMAndy/FreeMacOn.git
@@ -142,6 +189,14 @@ document.querySelectorAll('[data-copy]').forEach(button => {
 (() => {
   const key = 'FreeMacOn:language';
   const words = {
+  "咨询提纲 · 整理长任务工作流": "Brief · Plan a long-running AI workflow",
+  "如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。": "For optional AI workflow consulting, agree on goals, deliverables and fees with Andy first. The site is free to use.",
+  "编辑咨询提纲": "Edit your brief",
+  "只在本页编辑。请勿填入密码、地址或内部资料。复制后可自行发给微信 AIPMAndy。": "Edited only on this page. Omit passwords, addresses and internal data. Copy and send it yourself to AIPMAndy on WeChat.",
+  "复制提纲": "Copy brief",
+  "查看咨询流程 ↗": "How consultations work ↗",
+  "任务预计用时（分钟）": "Task estimate in minutes",
+  "选合适的时长": "Find duration",
   "明天结束": "Ends tomorrow",
   "已选中，请手动复制": "Selected. Copy manually.",
   "微信": "WeChat",
@@ -346,6 +401,7 @@ document.querySelectorAll('[data-copy]').forEach(button => {
     const en = document.documentElement.lang === 'en';
     try {
       await navigator.clipboard.writeText(text);
+      if (!contact) document.dispatchEvent(new Event('freekit:copied'));
       message.textContent = contact ? (en ? 'WeChat ID copied' : '已复制微信号 AIPMAndy') : (en ? 'Link copied' : '已复制链接');
       timer = setTimeout(() => message.replaceChildren(), 2400);
     } catch {
@@ -368,6 +424,20 @@ document.querySelectorAll('[data-copy]').forEach(button => {
   const share = document.querySelector('[data-share]');
   const url = new URL(document.querySelector('[rel=canonical]').href);
   const pad = n => String(n).padStart(2, '0');
+  const length = document.getElementById('task-length');
+  const result = document.getElementById('plan-result');
+  let planned = 0;
+  function planNote() {
+    const en = document.documentElement.lang === 'en';
+    if (length.getAttribute('aria-invalid') === 'true') {
+      result.textContent = en ? 'Enter a whole number from 1 to 480 minutes.' : '请输入 1 到 480 之间的整数分钟。';
+      return;
+    }
+    if (!planned) { result.textContent = ''; return; }
+    const spare = Number(url.searchParams.get('minutes')) - planned;
+    result.textContent = en ? planned + ' min of work · ' + spare + ' min spare. The link includes both durations.' :
+      '任务 ' + planned + ' 分钟，预留 ' + spare + ' 分钟。链接包含这两个时长。';
+  }
   function display(choice) {
     const mins = Number(choice.dataset.minutes);
     times.forEach(button => button.setAttribute('aria-pressed',String(button === choice)));
@@ -379,11 +449,111 @@ document.querySelectorAll('[data-copy]').forEach(button => {
     document.getElementById('finish').textContent = pad(end.getHours()) + ':' + pad(end.getMinutes());
     document.getElementById('arc').setAttribute('stroke-dasharray',mins+' 480');
     url.searchParams.set('minutes',mins);
+    url.hash = planned ? 'session' : '';
+    if (planned) url.searchParams.set('estimate',planned);
+    else url.searchParams.delete('estimate');
     share.dataset.share = url.href;
+    planNote();
   }
-  times.forEach(button => button.addEventListener('click', () => display(button)));
+  function resetEstimate() {
+    planned = 0;
+    length.removeAttribute('aria-invalid');
+    display(times.find(button => button.ariaPressed === 'true') || times[1]);
+  }
+  times.forEach(button => button.addEventListener('click', () => {
+    length.value = '';
+    resetEstimate();
+    display(button);
+  }));
+  function suggest() {
+    if (!length.validity.valid || !Number.isInteger(length.valueAsNumber)) {
+      length.setAttribute('aria-invalid','true');
+      planNote();
+      length.focus();
+      return;
+    }
+    length.removeAttribute('aria-invalid');
+    planned = length.valueAsNumber;
+    display(times.find(button => Number(button.dataset.minutes) >= planned));
+  }
+  length.addEventListener('input',resetEstimate);
+  document.getElementById('time-plan').addEventListener('submit',event => {
+    event.preventDefault();
+    suggest();
+  });
+  document.addEventListener('languagechange', planNote);
   const initial = new URLSearchParams(location.search).get('minutes');
   display(times.find(button => button.dataset.minutes === initial) || times[1]);
+  const estimate = new URLSearchParams(location.search).get('estimate');
+  if (/^[1-9][0-9]{0,2}$/.test(estimate || '') && Number(estimate) <= 480) {
+    length.value = estimate;
+    suggest();
+  }
   setInterval(() => display(times.find(button => button.ariaPressed === 'true') || times[1]), 60000);
+})();
+</script><script>
+// Only coarse, in-page actions. No requests, persistent identifiers or user text.
+(() => {
+  const form = document.getElementById('inquiry');
+  if (!form) return;
+  const lang = () => document.documentElement.lang === 'en';
+  const fromShare = new URLSearchParams(location.search).has('minutes');
+  const source = fromShare ? 'shared-link' : !document.referrer ? 'direct' :
+    document.referrer.startsWith(location.origin + '/') ? 'same-site' : 'referral';
+  function step(event) {
+    document.dispatchEvent(new CustomEvent('freekit:step', {
+      detail: { product: 'FreeMacOn', event, source, language: lang() ? 'en' : 'zh' }
+    }));
+  }
+  step('view');
+  let activated = false;
+  function activate(event) {
+    if (activated || !event.isTrusted || !event.target.closest('[data-minutes],#time-plan:valid')) return;
+    if (event.type === 'click' && event.target.matches('input,select')) return;
+    if (event.target.matches('input,select') && !event.target.validity.valid) return;
+    activated = true;
+    step('activate');
+  }
+  document.addEventListener('click', activate);
+  document.addEventListener('submit', activate);
+  document.addEventListener('change', activate);
+  document.addEventListener('freekit:copied', () => step('share_copy'));
+  const draft = document.getElementById('brief-draft');
+  const note = document.getElementById('brief-status');
+  const contact = document.getElementById('consult-scope');
+  let edited = false;
+  draft.addEventListener('input', () => { edited = true; note.textContent = ''; });
+  const meta = [...document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')].map(el => [el,el.content]);
+  function translate() {
+    if (!edited) draft.value = lang()
+      ? 'FreeMacOn\n1. My role and stage\n2. Objective and deadline\n3. Current obstacle (e.g. scheduling and handing off longer local jobs)\n4. Preferred support (one session or follow-up)'
+      : 'FreeMacOn\n1. 我的角色和阶段\n2. 目标和时间范围\n3. 卡点（例如本地生成任务的时间安排和交接）\n4. 希望单次咨询还是分阶段陪跑';
+    note.textContent = '';
+    for (const [el, original] of meta) el.content = lang() ? 'Estimate a task in minutes, choose a matching Mac session duration and share a preview. No settings are changed.' : original;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = document.title;
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.content = lang() ? 'en_US' : 'zh_CN';
+  }
+  translate();
+  document.addEventListener('languagechange', translate);
+  form.addEventListener('toggle', () => { if (form.open) step('brief_open'); });
+  contact.addEventListener('click', () => step('consult_info'));
+  document.getElementById('copy-brief').addEventListener('click', async () => {
+    if (!draft.value.trim()) {
+      note.textContent = lang() ? 'Add a goal before copying.' : '请先写下目标。';
+      draft.focus();
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(draft.value.trim());
+      note.textContent = lang() ? 'Copied. Nothing was sent.' : '提纲已复制，尚未发送。';
+      step('brief_copy');
+    } catch {
+      draft.focus();
+      draft.select();
+      note.textContent = lang() ? 'Copy the selected text manually.' : '请手动复制已选中的提纲。';
+    }
+  });
 })();
 </script></body></html>
