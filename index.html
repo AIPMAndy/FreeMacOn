@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FreeMacOn — 定时保持 Mac 唤醒，适用于 AI 和终端任务</title>
-<meta name="description" content="面向 AI 工作流的开源 macOS 菜单栏保活工具。定时合盖保活、电量保护、异常恢复。AI 酋长 Andy 出品。">
+<meta name="description" content="面向 AI 工作流的开源 macOS 菜单栏保活工具。定时合盖保活、电量保护、异常恢复。AI酋长Andy 出品。">
 <meta name="theme-color" content="#f5f6f7"><meta property="og:title" content="FreeMacOn · Mac 定时保活工具开发预览版"><meta property="og:description" content="开源 Mac 保活工具，面向长时间 AI 任务。"><meta property="og:type" content="website">
 <link rel="canonical" href="https://aipmandy.github.io/FreeMacOn/"><link rel="alternate" type="text/plain" href="./llms.txt" title="FreeMacOn 使用说明">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -162,8 +162,8 @@ body{font-family:"Avenir Next","PingFang SC",sans-serif}
 cd FreeMacOn
 bash scripts/install.sh</pre><button class="copy" type="button" data-copy="cmd" aria-live="polite">复制命令</button></div></div><div class="steps"><article class="step"><span>STEP 01</span><h3>构建并启动</h3><p>按需先运行 xcode-select --install 安装开发工具。</p></article><article class="step"><span>STEP 02</span><h3>选择保活模式</h3><p>先验证普通保活，再开启 30 分钟合盖会话，确认授权与启用状态；离开前主动锁屏。</p></article><article class="step"><span>STEP 03</span><h3>验证并恢复</h3><p>运行 scripts/verify-lid.sh，实际合盖约一分钟，确认没有明显执行中断；结束会话并确认正常睡眠。</p></article></div></section>
 <section class="faq" id="faq"><div class="section-head"><span class="eyebrow">04 / FAQ</span><h2>常见问题。</h2></div><details><summary>FreeMacOn 和 Amphetamine 是什么关系？</summary><p>FreeMacOn 是独立的 MIT 开源项目，参考公开技术资料与产品思路，不隶属于 Amphetamine 或 Apple。</p></details><details><summary>可以让 Codex、Claude Code 一直工作吗？</summary><p>终端进程和本地任务是主要设计场景；工具自身限时、网络中断、锁屏与 GUI 操控限制仍然可能造成中断。请实际验证，不要把保活当作任务成功保证。</p></details><details><summary>为什么合盖模式需要管理员授权？</summary><p>普通开盖保活只需 caffeinate，合盖模式涉及 pmset 系统级覆盖。项目设计为每次授权，不创建永久免密 sudo 规则。</p></details><details><summary>如果退出后 Mac 仍不睡眠怎么办？</summary><p>先结束其他保活工具，确认 FreeMacOn 已停止，再运行 sudo pmset -a disablesleep 0，并以 pmset -g 核验。恢复后若仍有残留守护锁请重启。详见安全文档。</p></details><details><summary>是否已经有可直接安装的正式版？</summary><p>目前为开发预览，原生构建、签名、真实合盖和异常恢复以 GitHub Actions 与真机验收记录为准。尚未提供 Developer ID 签名或公证版。</p></details></section>
-<section id="contact"><div class="contact"><div><span class="eyebrow">05 / Built by AI Chief Andy</span><h2>把 AI 真正用起来。</h2><p>AI 酋长 Andy · 星觉科技。持续开源实用 AI 工具，也提供企业 AI 获客、高管 AI 陪跑与个人 AI + IP 实战服务。</p><div class="contact-links"><a href="https://metaver.vip/">个人官网</a><a href="https://www.a6no1.cn/">公司官网</a><a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy</a><a href="https://www.threads.com/@andyaipm">Threads</a><a href="https://t.me/AIPMAndy">Telegram</a><a href="https://github.com/AIPMAndy">GitHub</a></div><p><a href="https://metaver.vip/services">了解服务与合作 ↗</a></p></div><div class="wechat"><div class="wxid">微信 <b id="wx">AIPMAndy</b></div><small>添加时请备注：FreeMacOn + 合作 / 交流 / 问题反馈</small><button class="btn" type="button" data-copy="wx" aria-live="polite">复制微信号</button><small>工具免费使用，无需添加微信即可获取源码。</small></div></div></section>
-</main><footer><div class="wrap"><span>© AI 酋长 Andy · 星觉科技 · MIT License</span><span><a href="https://github.com/AIPMAndy/FreeMacOn/issues">问题反馈</a> · <a href="https://github.com/AIPMAndy/FreeMacOn">源码</a> · <a href="./llms.txt">工具导读</a> · <a href="#top">回到顶部 ↑</a></span></div></footer>
+<section id="contact"><div class="contact"><div><span class="eyebrow">05 / Built by AI Chief Andy</span><h2>把 AI 真正用起来。</h2><p>AI酋长Andy · 星觉科技。持续开源实用 AI 工具，也提供企业 AI 获客、高管 AI 陪跑与个人 AI + IP 实战服务。</p><div class="contact-links"><a href="https://metaver.vip/">个人官网</a><a href="https://www.a6no1.cn/">公司官网</a><a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy</a><a href="https://www.threads.com/@andyaipm">Threads</a><a href="https://t.me/AIPMAndy">Telegram</a><a href="https://github.com/AIPMAndy">GitHub</a></div><p><a href="https://metaver.vip/services">了解服务与合作 ↗</a></p></div><div class="wechat"><div class="wxid">微信 <b id="wx">AIPMAndy</b></div><small>添加时请备注：FreeMacOn + 合作 / 交流 / 问题反馈</small><button class="btn" type="button" data-copy="wx" aria-live="polite">复制微信号</button><small>工具免费使用，无需添加微信即可获取源码。</small></div></div></section>
+</main><footer><div class="wrap"><span>© AI酋长Andy · 星觉科技 · MIT License</span><span><a href="https://github.com/AIPMAndy/FreeMacOn/issues">问题反馈</a> · <a href="https://github.com/AIPMAndy/FreeMacOn">源码</a> · <a href="./llms.txt">工具导读</a> · <a href="#top">回到顶部 ↑</a></span></div></footer>
 <script>
 document.querySelectorAll('[data-copy]').forEach(button => {
   const original = button.textContent;
@@ -293,12 +293,12 @@ document.querySelectorAll('[data-copy]').forEach(button => {
   "是否已经有可直接安装的正式版？": "Is there a stable installer?",
   "目前为开发预览，原生构建、签名、真实合盖和异常恢复以 GitHub Actions 与真机验收记录为准。尚未提供 Developer ID 签名或公证版。": "This is a developer preview. Check GitHub Actions and hardware reports for build, signing and recovery results. Developer ID signing and notarization are still pending.",
   "把 AI 真正用起来。": "Talk to Andy",
-  "AI 酋长 Andy · 星觉科技。持续开源实用 AI 工具，也提供企业 AI 获客、高管 AI 陪跑与个人 AI + IP 实战服务。": "Andy publishes open-source AI tools and helps businesses and individuals put AI to work.",
+  "AI酋长Andy · 星觉科技。持续开源实用 AI 工具，也提供企业 AI 获客、高管 AI 陪跑与个人 AI + IP 实战服务。": "Andy publishes open-source AI tools and helps businesses and individuals put AI to work.",
   "了解服务与合作 ↗": "Services and collaboration ↗",
   "微信 / WECHAT": "WeChat",
   "添加时请备注：FreeMacOn + 合作 / 交流 / 问题反馈": "Mention FreeMacOn and the issue or collaboration you have in mind.",
   "工具免费使用，无需添加微信即可获取源码。": "The source is free to download without adding a contact.",
-  "© AI 酋长 Andy · 星觉科技 · MIT License": "© Andy · Xingjue Technology · MIT License",
+  "© AI酋长Andy · 星觉科技 · MIT License": "© Andy · Xingjue Technology · MIT License",
   "源码": "Source",
   "功能": "Features",
   "安全": "Safety",
