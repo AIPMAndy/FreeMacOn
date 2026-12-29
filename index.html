@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FreeMacOn — 定时保持 Mac 唤醒，适用于 AI 和终端任务</title>
-<meta name="description" content="面向 AI 工作流的开源 macOS 菜单栏保活工具。定时合盖保活、电量保护、异常恢复。AI酋长Andy 出品。">
+<meta name="description" content="FreeMacOn 是开源 macOS 菜单栏保活工具的开发预览版。输入任务分钟数即可预览定时档位。网页不会改动系统，合盖兼容性待真机验证。AI酋长Andy 出品。">
 <meta name="theme-color" content="#f5f6f7"><meta property="og:title" content="FreeMacOn · Mac 定时保活工具开发预览版"><meta property="og:description" content="开源 Mac 保活工具，面向长时间 AI 任务。"><meta property="og:type" content="website">
 <link rel="canonical" href="https://aipmandy.github.io/FreeMacOn/"><link rel="alternate" type="text/plain" href="./llms.txt" title="FreeMacOn 使用说明">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -101,8 +101,14 @@ body{font-family:"Avenir Next","PingFang SC",sans-serif}
 #inquiry #brief-status:not(:empty){margin-top:8px}
 #inquiry .brief-body :focus-visible{outline:3px solid #135d9b;outline-offset:3px}
 @media print{#inquiry{display:none}}
+
+#timer-choice {margin-top:22px;padding:20px 0;border-block:1px solid var(--line);scroll-margin-top:100px;overflow-wrap:anywhere;text-align:start}
+#timer-choice h2 {font-size:1.14rem;line-height:1.42;letter-spacing:normal;margin:0 0 6px}
+#timer-choice p {color:inherit;max-width:78ch;font-size:.94rem;line-height:1.65;margin:4px 0}
+#timer-choice .reading-links {display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+#timer-choice a {display:inline-flex;align-items:center;min-height:40px;font-size:.9rem;color:#10643f;text-decoration:underline;text-underline-offset:4px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy","https://x.com/AIPMAndy"]},{"@type":"WebSite","@id":"https://aipmandy.github.io/FreeMacOn/#website","name":"FreeMacOn","url":"https://aipmandy.github.io/FreeMacOn/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/FreeMacOn/#webpage","url":"https://aipmandy.github.io/FreeMacOn/","isPartOf":{"@id":"https://aipmandy.github.io/FreeMacOn/#website"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy","https://x.com/AIPMAndy"]},{"@type":"WebSite","@id":"https://aipmandy.github.io/FreeMacOn/#website","name":"FreeMacOn","url":"https://aipmandy.github.io/FreeMacOn/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/FreeMacOn/#webpage","url":"https://aipmandy.github.io/FreeMacOn/","isPartOf":{"@id":"https://aipmandy.github.io/FreeMacOn/#website"},"name":"FreeMacOn — 定时保持 Mac 唤醒，适用于 AI 和终端任务","description":"FreeMacOn 是开源 macOS 菜单栏保活工具的开发预览版。输入任务分钟数即可预览定时档位。网页不会改动系统，合盖兼容性待真机验证。AI酋长Andy 出品。","inLanguage":"zh-CN","hasPart":{"@type":"WebPageElement","url":"https://aipmandy.github.io/FreeMacOn/#timer-choice","name":"任务预计要 95 分钟，该选哪个档位？","description":"选 2 小时。网页从 30、120、240、480 分钟中选能覆盖任务的最短一档。120 减 95，预留 25 分钟。","inLanguage":"zh-CN"}}]}</script>
 <meta property="og:url" content="https://aipmandy.github.io/FreeMacOn/">
 <meta property="og:site_name" content="FreeMacOn">
 <meta property="og:image" content="https://aipmandy.github.io/FreeMacOn/preview.png">
@@ -110,6 +116,7 @@ body{font-family:"Avenir Next","PingFang SC",sans-serif}
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aipmandy.github.io/FreeMacOn/preview.png">
+<link rel="describedby" type="application/json" href="task.json" title="只读示例 / Read-only example">
 </head><body>
 <nav class="nav" aria-label="主导航"><div class="wrap"><a class="brand" href="#top"><img src="icon.svg" alt="FreeMacOn 应用图标">FreeMacOn</a><div class="links"><button id="language" type="button" lang="en" aria-label="EN · Switch to English">EN</button><a class="hide-mobile" href="#features">功能</a><a class="hide-mobile" href="#safety">安全</a><a class="hide-mobile" href="#contact">联系</a><a class="btn" href="https://github.com/AIPMAndy/FreeMacOn">GitHub ↗</a></div></div></nav>
 <main id="top" class="wrap">
@@ -156,6 +163,12 @@ body{font-family:"Avenir Next","PingFang SC",sans-serif}
     <div id="brief-status" role="status"></div>
   </div>
 </details><div class="strip"><div><b>¥0</b><span>自由获取源码，MIT 许可</span></div><div><b>30 min – 8 h</b><span>定时合盖保活设计</span></div><div><b>22%</b><span>电池供电低电量停止阈值</span></div></div>
+<aside id="timer-choice" aria-labelledby="timer-choice-title">
+  <h2 id="timer-choice-title">任务预计要 95 分钟，该选哪个档位？</h2>
+  <p>选 2 小时。网页从 30、120、240、480 分钟中选能覆盖任务的最短一档。120 减 95，预留 25 分钟。</p>
+  <p>预览不会启动保活或改动系统。结束时间按打开页面时的本地时间计算。合盖能力和恢复行为仍需真机验证。</p>
+  <div class="reading-links"><a href="?minutes=120&amp;estimate=95#session">预览 95 分钟的任务</a><a href="#safety">核对保活边界</a><a href="llms.txt">AI 导读</a><a href="task.json">示例 JSON</a></div>
+</aside>
 <section id="features"><div class="section-head"><span class="eyebrow">01 / Features</span><h2>简单一点，可靠一点。</h2><p>普通保活与系统级合盖保活明确分开。只为持续运行任务增加必要的能力。</p></div><div class="features"><article class="feature"><div class="symbol" aria-hidden="true">ϟ</div><h3>合盖保活</h3><p>定时系统睡眠覆盖，开启时由 macOS 请求管理员授权，须在目标机型上验证。</p></article><article class="feature"><div class="symbol" aria-hidden="true">◷</div><h3>按需定时</h3><p>30 分钟、2 小时、4 小时、8 小时；普通开盖保活可不限时。</p></article><article class="feature"><div class="symbol" aria-hidden="true">▰</div><h3>电量保护</h3><p>使用电池且低于或等于 22% 时尝试停止会话，避免继续耗电。</p></article><article class="feature"><div class="symbol" aria-hidden="true">◎</div><h3>热压力保护</h3><p>监测 macOS 热压力，达到严重或临界状态时尝试恢复睡眠。</p></article><article class="feature"><div class="symbol" aria-hidden="true">↻</div><h3>独立恢复机制</h3><p>双层独立恢复机制，检查会话心跳、超时和系统状态；异常时仅针对本会话尝试恢复并回读。</p></article><article class="feature"><div class="symbol" aria-hidden="true">⌘</div><h3>原生菜单栏</h3><p>Swift / AppKit，中英文菜单；可选登录启动应用，不默认开启保活会话。</p></article></div></section>
 <section id="safety"><div class="section-head"><span class="eyebrow">02 / Safety first</span><h2>保活不是关闭所有保护。</h2><p>合盖保活会改变系统级睡眠设置。保持明确的授权、可撤销的会话和必要的保护边界。</p></div><div class="callout"><div><div class="status">开发预览 · 真机验收待完成</div><h3>安全设计</h3><ul><li>不修改 sudoers、SIP、Gatekeeper 或锁屏设置。</li><li>应用不主动联网、无遥测、无账号；点击文档时打开浏览器。</li><li>拒绝接管已有睡眠覆盖；不与其他保活工具同时运行。</li><li>执行前校验特权 helper 摘要；恢复失败提示手动恢复，不承诺所有异常均可自动处理。</li></ul><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/SECURITY.md">阅读安全说明 ↗</a></div><div><h3>必须注意</h3><p>合盖运行的 Mac 只能放在通风硬质桌面。不要放入电脑包、被褥或封闭空间。先做一分钟合盖及恢复测试，未通过前不要无人值守运行。</p><p>GUI 点击、锁屏截图、网络和外设行为需要分别验证。预览版未公证，不能保证适配所有 macOS 和 MacBook 型号。</p><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/VALIDATION.md">查看真机验收清单 ↗</a> <br><a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/ADVERSARIAL-AUDIT.md">对抗式工程审核 ↗</a> · <a href="https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/RELEASE-GATES.md">正式发布门槛 ↗</a></div></div></section>
 <section id="install"><div class="section-head"><span class="eyebrow">03 / Get started</span><h2>从源码开始。</h2><p>开发预览版，目标 macOS 13 及以上。需要 Xcode Command Line Tools。也可在 GitHub Releases 获取 CI 通过后生成的通用预览安装包及 SHA256 校验文件。正式签名、公证的安装包尚未发布。</p></div><div class="callout"><div><h3>在 Mac 上构建安装</h3><p>应用将安装在 ~/Applications；安装脚本不会覆盖现有应用。请先退出其他保活工具。</p><div class="contact-links"><a href="https://github.com/AIPMAndy/FreeMacOn/archive/refs/heads/main.zip">下载源码 ZIP</a><a href="https://github.com/AIPMAndy/FreeMacOn/actions">构建记录</a><a href="https://github.com/AIPMAndy/FreeMacOn/releases">版本发布</a></div></div><div class="code"><pre id="cmd">git clone https://github.com/AIPMAndy/FreeMacOn.git
@@ -190,6 +203,14 @@ document.querySelectorAll('[data-copy]').forEach(button => {
 (() => {
   const key = 'FreeMacOn:language';
   const words = {
+    "任务预计要 95 分钟，该选哪个档位？": "Which timer covers a 95-minute task?",
+    "选 2 小时。网页从 30、120、240、480 分钟中选能覆盖任务的最短一档。120 减 95，预留 25 分钟。": "Choose 2 hours. The preview picks the shortest preset that covers the task from 30, 120, 240 and 480 minutes. That leaves 25 minutes.",
+    "预览不会启动保活或改动系统。结束时间按打开页面时的本地时间计算。合盖能力和恢复行为仍需真机验证。": "The preview starts no keep-awake session and makes no system changes. The end time uses the viewer’s local clock. Closed-lid behavior and recovery need device testing.",
+    "输入 1 至 480 的整数分钟，核对表盘和预留时间。": "Enter a whole number of minutes from 1 to 480 and check the timer and margin.",
+    "预览 95 分钟的任务": "Preview a 95-minute task",
+    "核对保活边界": "Check sleep settings and limits",
+    "AI 导读": "AI guide",
+    "示例 JSON": "Example JSON",
   "咨询提纲 · 整理长任务工作流": "Brief · Plan a long-running AI workflow",
   "如需 AI 工作流咨询，可先与 Andy 确认目标、交付和费用。使用本站无需咨询。": "For optional AI workflow consulting, agree on goals, deliverables and fees with Andy first. The site is free to use.",
   "编辑咨询提纲": "Edit your brief",

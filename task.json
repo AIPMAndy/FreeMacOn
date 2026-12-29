@@ -1,0 +1,47 @@
+{
+  "product": "FreeMacOn",
+  "kind": "read-only example",
+  "canonical": "https://aipmandy.github.io/FreeMacOn/",
+  "answerUrl": "https://aipmandy.github.io/FreeMacOn/#timer-choice",
+  "exampleUrl": "https://aipmandy.github.io/FreeMacOn/?minutes=120&estimate=95#session",
+  "question": {
+    "zh-CN": "任务预计要 95 分钟，该选哪个档位？",
+    "en": "Which timer covers a 95-minute task?"
+  },
+  "answer": {
+    "zh-CN": "选 2 小时。网页从 30、120、240、480 分钟中选能覆盖任务的最短一档。120 减 95，预留 25 分钟。",
+    "en": "Choose 2 hours. The preview picks the shortest preset that covers the task from 30, 120, 240 and 480 minutes. That leaves 25 minutes."
+  },
+  "input": {
+    "estimate": 95,
+    "minutes": 120
+  },
+  "expected": {
+    "selectedMinutes": 120,
+    "spareMinutes": 25,
+    "display": "02:00",
+    "sessionStarted": false
+  },
+  "limitations": {
+    "zh-CN": "预览不会启动保活或改动系统。结束时间按打开页面时的本地时间计算。合盖能力和恢复行为仍需真机验证。",
+    "en": "The preview starts no keep-awake session and makes no system changes. The end time uses the viewer’s local clock. Closed-lid behavior and recovery need device testing."
+  },
+  "errors": [
+    {
+      "when": "not an integer in 1..480",
+      "recovery": {
+        "zh-CN": "改填 1 到 480 的整数分钟。网页只提供上述四档预览。",
+        "en": "Use an integer between 1 and 480. Only four presets are available."
+      }
+    }
+  ],
+  "next": {
+    "zh-CN": "输入 1 至 480 的整数分钟，核对表盘和预留时间。",
+    "en": "Enter a whole number of minutes from 1 to 480 and check the timer and margin."
+  },
+  "sources": [
+    "https://aipmandy.github.io/FreeMacOn/#session",
+    "https://aipmandy.github.io/FreeMacOn/#safety",
+    "https://github.com/AIPMAndy/FreeMacOn/blob/main/docs/VALIDATION.md"
+  ]
+}

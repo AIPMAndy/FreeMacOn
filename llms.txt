@@ -2,6 +2,21 @@
 
 > FreeMacOn 是 Andy 维护的开源 macOS 开发预览版。网页用于预览时长，不会启动保活会话或更改 Mac 设置。应用的普通开盖保活与合盖保活是两种不同模式。
 
+## 任务预计要 95 分钟，该选哪个档位？
+
+选 2 小时。网页从 30、120、240、480 分钟中选能覆盖任务的最短一档。120 减 95，预留 25 分钟。预览不会启动保活或改动系统。结束时间按打开页面时的本地时间计算。合盖能力和恢复行为仍需真机验证。
+
+- [打开只读示例](https://aipmandy.github.io/FreeMacOn/?minutes=120&estimate=95#session) · [输入、预期输出与错误处理 JSON](https://aipmandy.github.io/FreeMacOn/task.json)
+- [页面原文](https://aipmandy.github.io/FreeMacOn/#timer-choice) · [定时预览](https://aipmandy.github.io/FreeMacOn/#session)
+- 只预览定时档位。不要下载软件或发起会话。超出 480 分钟时没有可用档位。
+- 输入 1 至 480 的整数分钟，核对表盘和预留时间。
+
+### Which timer covers a 95-minute task?
+
+Choose 2 hours. The preview picks the shortest preset that covers the task from 30, 120, 240 and 480 minutes. That leaves 25 minutes. The preview starts no keep-awake session and makes no system changes. The end time uses the viewer’s local clock. Closed-lid behavior and recovery need device testing. Enter a whole number of minutes from 1 to 480 and check the timer and margin.
+
+[Read-only example](https://aipmandy.github.io/FreeMacOn/?minutes=120&estimate=95#session) · [Inputs, expected results and recovery](https://aipmandy.github.io/FreeMacOn/task.json)
+
 ## 如何预估任务时长
 
 - [产品首页](https://aipmandy.github.io/FreeMacOn/) 支持中文和英文。应用面向 macOS 13 及以上版本。
