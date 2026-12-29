@@ -3,7 +3,7 @@
 **合上 MacBook，让 AI 继续工作。**  
 Close your Mac. Keep AI working.
 
-[产品官网](https://aipmandy.github.io/FreeMacOn/) · [English](README.en.md) · [安全与恢复](docs/SECURITY.md) · [真机验收](docs/VALIDATION.md) · [AI 酋长 Andy](https://metaver.vip/)
+[产品官网](https://aipmandy.github.io/FreeMacOn/) · [English](README.en.md) · [安全与恢复](docs/SECURITY.md) · [真机验收](docs/VALIDATION.md) · [AI酋长Andy](https://metaver.vip/)
 
 > v0.2.0 开发预览版。v0.1.0 原生 CI 已通过；v0.2.0 含新恢复机制，须以当前 CI 与 Mac 真机验证为准。管理员授权、实际合盖行为仍未验证。不要在首次真机验证之前替代已有的稳定工具，也不要无人值守过夜运行。
 
@@ -122,7 +122,7 @@ FreeMacOn 为独立实现，未复制以下仓库的代码。参考公开技术�
 - [Stimulate](https://github.com/azoghby/stimulate)：短生命周期授权守护进程。
 - [StayAwake](https://github.com/TY-teo/StayAwake)：原生菜单栏体验。
 
-MIT License · AI 酋长 Andy / 星觉科技  
+MIT License · AI酋长Andy / 星觉科技  
 FreeMacOn 与 Amphetamine、Apple 或其他上游项目没有隶属关系。
 
 ## 联系与合作
